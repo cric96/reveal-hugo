@@ -110,10 +110,10 @@ load_default_plugins = false
 
 [[params.reveal_hugo.plugins]]
 name = "RevealZoom"
-source = "reveal-js/plugin/zoom-js/zoom.js"
+source = "reveal-js/dist/plugin/zoom.js"
 
 [[params.reveal_hugo.plugins]]
 name = "RevealNotes"
-source = "reveal-js/plugin/notes/notes.js"
+source = "reveal-js/dist/plugin/notes.js"
 
 {{< /highlight >}}

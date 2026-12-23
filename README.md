@@ -436,8 +436,8 @@ Customize the Reveal.js presentation by setting these values in `hugo.toml` or t
 - `reveal_hugo.custom_theme_compile`: If set to true, the theme will be compiled with Hugo pipes (and must live in the assets folder)
 - `reveal_hugo.custom_theme_options`: Provide a dictionary to customize theme compilation, see [Hugo's SCSS docs](https://gohugo.io/hugo-pipes/scss-sass/#options) for a list of options
 - `reveal_hugo.highlight_theme`: The [highlight.js](https://highlightjs.org/) theme used; defaults to "default"
-- `reveal_hugo.reveal_cdn`: The location to load Reveal.js files from; defaults to the `reveal-js` folder in the static directory to support offline development. To load from a CDN instead, set this value to `https://cdnjs.cloudflare.com/ajax/libs/reveal.js/3.7.0` or whatever CDN you prefer.
-- `reveal_hugo.highlight_cdn`: The location to load highlight.js files from; defaults to to the `highlight-js` folder in the static directory to support offline development. To load from a CDN instead, set this value to `https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.12.0` or whatever CDN you prefer.
+- `reveal_hugo.reveal_cdn`: The location to load Reveal.js files from; defaults to the `reveal-js` folder in the static directory to support offline development. To load from a CDN instead, set this value to `https://cdn.jsdelivr.net/npm/reveal.js@<version>` or whatever CDN you prefer. Use the same version as the `static/reveal-js` submodule. The location must contain the `dist` folder of Reveal.js (cdnjs does not: it serves the files without it). The notes plugin is always loaded from the local `reveal-js` folder.
+- `reveal_hugo.highlight_cdn`: The location to load highlight.js files from; defaults to to the `highlight-js` folder in the static directory to support offline development. To load from a CDN instead, set this value to `https://cdnjs.cloudflare.com/ajax/libs/highlight.js/<version>` or whatever CDN you prefer.
 - `reveal_hugo.load_default_plugins`: If set to true (default), the plugins included by default are loaded. These are markdown, highlight.js, notes and zoom.
 - `reveal_hugo.plugins`: (see below) An array of additional Reveal.js plugins to load. The appropriate files will need to have been copied into the `static` or content directory. See here for a [big list of plugins](https://github.com/hakimel/reveal.js/wiki/Plugins,-Tools-and-Hardware) you can try. The original implementation used to accept an array of javascript files (e.g. `["plugin/gallery/gallery.plugin.js"]`), but now reveal-hugo can fully load plugin javascript and css. To enable this mode, You need to provide an array of plugin definition objects with `name`, `source` and an optional `css`, `verbatim` and `order` fields. Reveal-hugo will try to load the plugins at the path specified by `source`. If `verbatim=true` is used, the path is tried as-is. Otherwise, the path is resolved from the content dir or `static` dir. Finally, the `reveal_cdn` is prepended to the path if no other conditions are satisfied. The `order` field controls the order of javascript loading and will seldomly used. See [plugin-example](https://reveal-hugo.dzello.com/plugin-example/) for a plugin walkthrough.
 
@@ -484,6 +484,24 @@ transition = "zoom"
 ```
 
 See the [extensive list of Reveal.js configuration options](https://github.com/hakimel/reveal.js/#configuration) here.
+
+### Upgrading from Reveal.js 5 to 6
+
+Reveal.js 6 moved some of its files. If your site refers to any of them, for example in `reveal_hugo.plugins`, update the paths:
+
+| Reveal.js 5 | Reveal.js 6 |
+|---|---|
+| `plugin/<name>/<name>.js` | `dist/plugin/<name>.js` |
+| `plugin/<name>/<name>.esm.js` | `dist/plugin/<name>.mjs` |
+| `plugin/highlight/<theme>.css` | `dist/plugin/highlight/<theme>.css` |
+| `dist/reveal.esm.js` | `dist/reveal.mjs` |
+| `dist/theme/fonts/` | `css/theme/fonts/` |
+
+For example, `source = "reveal-js/plugin/search/search.js"` becomes `source = "reveal-js/dist/plugin/search.js"`. The old paths are not redirected: Hugo builds the site without errors, but the browser gets a 404.
+
+If you set `reveal_hugo.reveal_cdn`, it must point to the same version as the `static/reveal-js` submodule.
+
+If you compile a custom SCSS theme with Dart Sass 2 or later, replace `lighten( $color, 15% )` with `scale-color( $color, $lightness: 15% )` (use a negative value instead of `darken`): Dart Sass 2 no longer evaluates `lighten` and `darken`, and writes them unchanged to the CSS, where they are invalid.
 
 ### Syntax highlighting
 

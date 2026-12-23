@@ -11,12 +11,12 @@
 <script src="{{ printf "%s/dist/reveal.js" $reveal_location | relURL }}"></script>
 <!-- load Reveal.js plugins after Reveal.js is initialized -->
 {{ if $.Param "reveal_hugo.load_default_plugins" | default true }}
-  {{ $default_plugins := slice  "plugin/markdown/markdown.js" "plugin/highlight/highlight.js" "plugin/zoom/zoom.js" "plugin/notes/notes.js" }}
+  {{ $default_plugins := slice "dist/plugin/markdown.js" "dist/plugin/highlight.js" "dist/plugin/zoom.js" }}
   {{ range $default_plugins }}
   <script type="text/javascript" src="{{ printf "%s/%s" $reveal_location . | relURL }}"></script>
   {{ end }}
   <!-- always use local version of the notes plugin since HTML file it requires isn't on CDN -->
-  <script type="text/javascript" src="{{ "reveal-js/plugin/notes/notes.js" | relURL }}"></script>
+  <script type="text/javascript" src="{{ "reveal-js/dist/plugin/notes.js" | relURL }}"></script>
 {{ end }}
 
 
