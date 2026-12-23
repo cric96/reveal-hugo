@@ -23,8 +23,7 @@ weight = 42
 
 ## Designed to...
 
-- Deploy to [Netlify](https://netlify.com/)
-- Edit with [Forestry](https://forestry.io/)
+- Deploy to [GitHub Pages](https://pages.github.com/)
 
 ---
 
