@@ -499,9 +499,41 @@ For example, `source = "reveal-js/plugin/search/search.js"` becomes `source = "r
 
 If you set `reveal_hugo.reveal_cdn`, it must point to the same version as the `static/reveal-js` submodule.
 
-Hugo 0.170 removed LibSass: compiling a custom SCSS theme with it requires [Dart Sass](https://gohugo.io/functions/css/sass/#installation-overview) to be installed and available in the `PATH`.
+### Migrating custom SCSS themes to `@use`
 
-If you compile a custom SCSS theme with Dart Sass 2 or later, replace `lighten( $color, 15% )` with `scale-color( $color, $lightness: 15% )` (use a negative value instead of `darken`): Dart Sass 2 no longer evaluates `lighten` and `darken`, and writes them unchanged to the CSS, where they are invalid.
+The bundled SCSS uses Sass modules: compiling a custom SCSS theme requires [Dart Sass](https://gohugo.io/functions/css/sass/#installation-overview) to be installed and available in the `PATH`.
+
+Dart Sass 3 removes `@import`. Until then, themes that import `mixins`, `settings` and `theme` still work, but they should be migrated:
+
+```scss
+// before
+@import "reveal-js/dist/theme/template/mixins";
+@import "reveal-js/dist/theme/template/settings";
+$mainColor: #fff;
+$mainFont: 'Lato', sans-serif;
+$linkColor: #42affa;
+$linkColorHover: lighten( $linkColor, 15% );
+@import "reveal-js/dist/theme/template/theme";
+@include light-bg-text-color(#222);
+
+// after
+@use "sass:color";
+@use "reveal-js/dist/theme/template/mixins";
+$activeColor: #42affa;
+@use "reveal-js/dist/theme/template/theme" with (
+  $mainColor: #fff,
+  $mainFont: ('Lato', sans-serif),
+  $linkColor: $activeColor,
+  $linkColorHover: color.scale( $activeColor, $lightness: 15% )
+);
+@include mixins.light-bg-text-color(#222);
+```
+
+- `@use` rules go first: only variables can be declared before them.
+- Values that contain commas need parentheses.
+- Variables cannot refer to each other inside `with (...)`: use your own variables, such as `$activeColor` above. To read a setting afterwards, use `theme.$mainColor`.
+- `lighten` and `darken` do not work in Dart Sass 2 and later, not even with `@import`: use `color.scale`, with a negative `$lightness` to darken.
+- The `bodyBackground` mixin was removed, and redefining it has no effect: set `$background` to an image or a gradient instead.
 
 ### Syntax highlighting
 
@@ -550,17 +582,14 @@ Reveal.js theme customization is easiest to do by overriding variables in the SC
 If you just wanted to change the presentation colors, here's what you might put in `custom-theme.scss`:
 
 ```scss
-@import "../reveal-js/dist/theme/template/mixins";
-@import "../reveal-js/dist/theme/template/settings";
-
-$backgroundColor: rgb(3, 129, 45);
-$mainColor: #fff;
-$headingColor: #fff;
-
-@import "../reveal-js/dist/theme/template/theme";
+@use "../reveal-js/dist/theme/template/theme" with (
+  $backgroundColor: rgb(3, 129, 45),
+  $mainColor: #fff,
+  $headingColor: #fff
+);
 ```
 
-To learn more about Reveal.js theme customization, check out the [Reveal.js theme docs](https://github.com/hakimel/reveal.js/blob/master/css/theme/README.md).
+The path is relative to the location of your file: use `reveal-js/...` if it is directly in `assets`. All the variables that can be overridden are listed in [settings.scss](assets/reveal-js/dist/theme/template/settings.scss). To learn more about Reveal.js theme customization, check out the [Reveal.js theme docs](https://github.com/hakimel/reveal.js/blob/master/css/theme/README.md).
 
 This is what the front matter would look like:
 

@@ -7,46 +7,36 @@
  * - $mainFontSize controls code blocks, too (although under some ratio).
  */
 
+@use "sass:color";
+@use "../template/mixins";
 
-// Default mixins and settings -----------------
-@import "../template/mixins";
-@import "../template/settings";
-// ---------------------------------------------
+$activeColor: #2a76dd;
 
+// Theme template, with overridden settings (see ../template/settings.scss)
+@use "../template/theme" with (
+	$backgroundColor: #fff,
+	$mainColor: #000,
+	$headingColor: #000,
+	$mainFontSize: 42px,
+	$mainFont: ('Source Sans Pro', Helvetica, sans-serif),
+	$headingFont: ('Source Sans Pro', Helvetica, sans-serif),
+	$headingTextShadow: none,
+	$headingLetterSpacing: normal,
+	$headingTextTransform: uppercase,
+	$headingFontWeight: 600,
+	$linkColor: $activeColor,
+	$linkColorHover: color.scale( $activeColor, $lightness: 15% ),
+	$selectionBackgroundColor: color.scale( $activeColor, $lightness: 25% ),
+	$heading1Size: 2.5em,
+	$heading2Size: 1.6em,
+	$heading3Size: 1.3em,
+	$heading4Size: 1.0em,
+	$overlayElementBgColor: (0, 0, 0),
+	$overlayElementFgColor: (240, 240, 240)
+);
 
 // Include theme-specific fonts
 @import url(../../css/theme/fonts/source-sans-pro/source-sans-pro.css);
 
-
-// Override theme settings (see ../template/settings.scss)
-$backgroundColor: #fff;
-
-$mainColor: #000;
-$headingColor: #000;
-
-$mainFontSize: 42px;
-$mainFont: 'Source Sans Pro', Helvetica, sans-serif;
-$headingFont: 'Source Sans Pro', Helvetica, sans-serif;
-$headingTextShadow: none;
-$headingLetterSpacing: normal;
-$headingTextTransform: uppercase;
-$headingFontWeight: 600;
-$linkColor: #2a76dd;
-$linkColorHover: scale-color( $linkColor, $lightness: 15% );
-$selectionBackgroundColor: scale-color( $linkColor, $lightness: 25% );
-
-$heading1Size: 2.5em;
-$heading2Size: 1.6em;
-$heading3Size: 1.3em;
-$heading4Size: 1.0em;
-
-$overlayElementBgColor: 0, 0, 0;
-$overlayElementFgColor: 240, 240, 240;
-
 // Change text colors against dark slide backgrounds
-@include dark-bg-text-color(#fff);
-
-
-// Theme template ------------------------------
-@import "../template/theme";
-// ---------------------------------------------
+@include mixins.dark-bg-text-color(#fff);

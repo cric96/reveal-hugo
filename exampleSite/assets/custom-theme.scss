@@ -1,28 +1,29 @@
-@import "reveal-js/dist/theme/template/mixins";
-@import "reveal-js/dist/theme/template/settings";
+@use "sass:color";
 
-$backgroundColor: rgb(3, 129, 45);
+$activeColor: #42affa;
 
-$mainColor: #fff;
-$headingColor: #fff;
+@use "reveal-js/dist/theme/template/theme" with (
+	$backgroundColor: rgb(3, 129, 45),
 
-$mainFontSize: 38px;
-$mainFont: 'Source Sans Pro', Helvetica, sans-serif;
-$headingFont: 'Source Sans Pro', Helvetica, sans-serif;
-$headingTextShadow: none;
-$headingLetterSpacing: normal;
-$headingTextTransform: uppercase;
-$headingFontWeight: 600;
-$linkColor: #42affa;
-$linkColorHover: scale-color( $linkColor, $lightness: 15% );
-$selectionBackgroundColor: scale-color( $linkColor, $lightness: 25% );
+	$mainColor: #fff,
+	$headingColor: #fff,
 
-$heading1Size: 2.5em;
-$heading2Size: 1.6em;
-$heading3Size: 1.3em;
-$heading4Size: 1.0em;
+	$mainFontSize: 38px,
+	$mainFont: ('Source Sans Pro', Helvetica, sans-serif),
+	$headingFont: ('Source Sans Pro', Helvetica, sans-serif),
+	$headingTextShadow: none,
+	$headingLetterSpacing: normal,
+	$headingTextTransform: uppercase,
+	$headingFontWeight: 600,
+	$linkColor: $activeColor,
+	$linkColorHover: color.scale( $activeColor, $lightness: 15% ),
+	$selectionBackgroundColor: color.scale( $activeColor, $lightness: 25% ),
 
-@import "reveal-js/dist/theme/template/theme";
+	$heading1Size: 2.5em,
+	$heading2Size: 1.6em,
+	$heading3Size: 1.3em,
+	$heading4Size: 1.0em
+);
 
 section.has-light-background {
 	&, h1, h2, h3, h4, h5, h6 {

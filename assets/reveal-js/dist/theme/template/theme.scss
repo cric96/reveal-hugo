@@ -1,13 +1,21 @@
 // Base theme template for reveal.js
 
+// Forwarding the settings allows for configuring them when loading this file,
+// and lets sites that still use @import override them with global variables.
+@forward "settings";
+@use "settings";
+@use "exposer";
+
 /*********************************************
  * GLOBAL STYLES
  *********************************************/
 
-@import "./exposer";
-
 .reveal-viewport {
-	@include bodyBackground();
+	@if settings.$background {
+		background: settings.$background;
+	} @else {
+		background: settings.$backgroundColor;
+	}
 	background-color: var(--r-background-color);
 }
 

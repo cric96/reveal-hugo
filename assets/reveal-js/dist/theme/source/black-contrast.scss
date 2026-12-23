@@ -7,43 +7,34 @@
  * - $mainFontSize controls code blocks, too (although under some ratio).
  */
 
+@use "sass:color";
+@use "../template/mixins";
 
-// Default mixins and settings -----------------
-@import "../template/mixins";
-@import "../template/settings";
-// ---------------------------------------------
+$activeColor: #42affa;
 
+// Theme template, with overridden settings (see ../template/settings.scss)
+@use "../template/theme" with (
+	$backgroundColor: #000000,
+	$mainColor: #fff,
+	$headingColor: #fff,
+	$mainFontSize: 42px,
+	$mainFont: ('Source Sans Pro', Helvetica, sans-serif),
+	$headingFont: ('Source Sans Pro', Helvetica, sans-serif),
+	$headingTextShadow: none,
+	$headingLetterSpacing: normal,
+	$headingTextTransform: uppercase,
+	$headingFontWeight: 600,
+	$linkColor: $activeColor,
+	$linkColorHover: color.scale( $activeColor, $lightness: 15% ),
+	$selectionBackgroundColor: color.scale( $activeColor, $lightness: 25% ),
+	$heading1Size: 2.5em,
+	$heading2Size: 1.6em,
+	$heading3Size: 1.3em,
+	$heading4Size: 1.0em
+);
 
 // Include theme-specific fonts
 @import url(../../css/theme/fonts/source-sans-pro/source-sans-pro.css);
 
-
-// Override theme settings (see ../template/settings.scss)
-$backgroundColor: #000000;
-
-$mainColor: #fff;
-$headingColor: #fff;
-
-$mainFontSize: 42px;
-$mainFont: 'Source Sans Pro', Helvetica, sans-serif;
-$headingFont: 'Source Sans Pro', Helvetica, sans-serif;
-$headingTextShadow: none;
-$headingLetterSpacing: normal;
-$headingTextTransform: uppercase;
-$headingFontWeight: 600;
-$linkColor: #42affa;
-$linkColorHover: scale-color( $linkColor, $lightness: 15% );
-$selectionBackgroundColor: scale-color( $linkColor, $lightness: 25% );
-
-$heading1Size: 2.5em;
-$heading2Size: 1.6em;
-$heading3Size: 1.3em;
-$heading4Size: 1.0em;
-
 // Change text colors against light slide backgrounds
-@include light-bg-text-color(#000);
-
-
-// Theme template ------------------------------
-@import "../template/theme";
-// ---------------------------------------------
+@include mixins.light-bg-text-color(#000);

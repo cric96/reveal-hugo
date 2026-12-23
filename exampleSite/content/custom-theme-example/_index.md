@@ -56,13 +56,12 @@ Note: to use a custom theme that doesn't need compilation, put it in the `static
 
 ---
 
-Write a custom Reveal.js theme in four steps:
+Write a custom Reveal.js theme in two steps:
 
 ```text
-1. Import `mixins` and `settings` from the templates directory
-2. Override variables and functions for colors, fonts and sizes
-3. Import `theme` from the templates directory
-4. Add any additional selectors to override the built CSS
+1. Load `theme` from the templates directory with `@use`, and override
+   the variables for colors, fonts and sizes in its `with (...)` clause
+2. Add any additional selectors to override the built CSS
 ```
 
 ---
