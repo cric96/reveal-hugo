@@ -8,12 +8,15 @@
 {{ if .verbatim | default false }}
   {{/*  take this path for face value  */}}
   {{ $plugin_path = .path }}
+{{ else if findRE `^(https?:)?//|^/?reveal-js/` .path }}
+  {{/*  full URL, or explicit path to the local copy of Reveal.js: use that  */}}
+  {{ $plugin_path = .path }}
 {{ else if or (fileExists .path) (fileExists (path.Join "static" .path)) }}
   {{/*  file exists in content or static, use that  */}}
   {{ $plugin_path = .path }}
 {{ else }}
   {{/*  file exists on filesystem or in CDN use that  */}}
-  {{ $plugin_path = path.Join .reveal_location .path }}
+  {{ $plugin_path = printf "%s/%s" (strings.TrimRight "/" .reveal_location) (strings.TrimLeft "/" .path) }}
 {{ end }}
 
 {{ return $plugin_path }}

@@ -6,12 +6,7 @@ outputs = ["Reveal"]
 theme = "night"
 margin = 0.2
 
-# Deprecated array form. Css needs to be added in
-# a head layout override
-# plugins = ["plugin/gallery/gallery.plugin.js"]
-
-# New plugin object form; reveal-hugo
-# will load your css for you
+# reveal-hugo will load the plugin css for you
 [[reveal_hugo.plugins]]
 name = "Gallery"
 source = "plugin/gallery/gallery.plugin.js"

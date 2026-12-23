@@ -111,11 +111,11 @@
 		});
 
 		// during initial load
-		if (Reveal.getCurrentSlide()) {
-			var galleryNode = Reveal.getCurrentSlide().querySelector('.gallery');
+		Reveal.on("ready", function (event) {
+			var galleryNode = event.currentSlide.querySelector('.gallery');
 			if (galleryNode) {
 				Gallery.start(galleryNode, slidesNode);
 			}
-		}
+		});
 	}
 })();
