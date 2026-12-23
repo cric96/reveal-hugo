@@ -558,6 +558,8 @@ If you just wanted to change the presentation colors, here's what you might put 
 $backgroundColor: rgb(3, 129, 45);
 $mainColor: #fff;
 $headingColor: #fff;
+
+@import "../reveal-js/dist/theme/template/theme";
 ```
 
 To learn more about Reveal.js theme customization, check out the [Reveal.js theme docs](https://github.com/hakimel/reveal.js/blob/master/css/theme/README.md).
@@ -656,19 +658,6 @@ Open `hugo.toml`, look for the line `theme = ...` and add `reveal-hugo` to your 
 ```toml
 theme = ["your-current-theme", "reveal-hugo"]
 ```
-
-#### Note: Use of Hugo versions below 0.42
-
-With hugo < v0.42, you have to manually copy a few files out of this theme into a few of your site's directories:
-
-```shell
-cd my-hugo-site
-git clone https://github.com/dzello/reveal-hugo.git themes/reveal-hugo
-cd themes/reveal-hugo
-cp -r layouts static ../../
-```
-
-Files and directories are named such that they shouldn't conflict with your existing content. Of course, you should double check before copying, especially the shortcodes which can't be put under a directory.
 
 ### Configure your site for presentations
 
