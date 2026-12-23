@@ -1,9 +1,7 @@
 {{/* We want to construct a plugins slice of unique plugins. We start by taking the
 default plugins if they are enabled, then iterate on additional user defined
-plugins.
-
-We support the legacy style of plugin paths (although this might break in reveal-js
->= 4.0 - we might revisit this.)
+plugins. The result is used to load the css and javascript files, and to register
+the plugins in Reveal.js.
 */}}
 
 {{/* Use a scratch dict to ensure unicity of plugins. This dict has an order key
@@ -15,7 +13,7 @@ We support the legacy style of plugin paths (although this might break in reveal
 {{ if $.Param "reveal_hugo.load_default_plugins" | default true }}
   {{ $plugins.SetInMap "plugins" "RevealMarkdown" (dict "name" "RevealMarkdown" "order" 1 "source" "dist/plugin/markdown.js") }}
   {{ $plugins.SetInMap "plugins" "RevealHighlight" (dict "name" "RevealHighlight" "order" 2 "source" "dist/plugin/highlight.js") }}
-  {{ $plugins.SetInMap "plugins" "zoom" (dict "name" "RevealZoom" "order" 3 "source" "dist/plugin/zoom.js") }}
+  {{ $plugins.SetInMap "plugins" "RevealZoom" (dict "name" "RevealZoom" "order" 3 "source" "dist/plugin/zoom.js") }}
 
   <!-- always use local version of the notes plugin since HTML file it requires isn't on CDN -->
   {{ $plugins.SetInMap "plugins" "RevealNotes" (dict "name" "RevealNotes" "order" 4 "source" "reveal-js/dist/plugin/notes.js"
@@ -28,31 +26,21 @@ We support the legacy style of plugin paths (although this might break in reveal
 
 {{/*  load custom user plugins */}}
 {{ range $allPlugins }}
-  {{ if reflect.IsMap . }}
-    {{/*  we already have a plugin definition object  */}}
-    {{ with .order }}
-      {{ $startOrder = . }}
-    {{ end }}
-    {{ $name := print .name }}
-    {{ $plugins.SetInMap "plugins" $name (merge . (dict "name" $name "order" $startOrder) )}}
-  {{ else if reflect.IsSlice . }}
-    {{ range . }}
-      {{/*  convert from old plugin path to new plugin object format  */}}
-      {{ $name := path.BaseName .}}
-      {{ $plugins.SetInMap "plugins" $name (dict "name" $name "source" . "order" $startOrder) }}
-    {{ end }}
-  {{ else }}
-      {{ $name := path.BaseName .}}
-      {{ $plugins.SetInMap "plugins" $name (dict "name" $name "source" . "order" $startOrder) }}
+  {{ if not (and (reflect.IsMap .) .name .source) }}
+    {{ errorf "reveal_hugo.plugins: every plugin must be a table with `name` and `source`, got: %v" . }}
+    {{ continue }}
   {{ end }}
-
+  {{ with .order }}
+    {{ $startOrder = . }}
+  {{ end }}
+  {{ $plugins.SetInMap "plugins" .name (merge . (dict "order" $startOrder)) }}
   {{ $startOrder = add $startOrder 1 }}
 {{ end }}
 
 {{ $revealLoc := dict "reveal_location" ($.Param "reveal_hugo.reveal_cdn" | default "reveal-js") }}
 {{ $normalizedPlugins := slice }}
 
-{{ range $plugin := (sort ($plugins.Get "plugins") "order") }}
+{{ range $plugin := (sort ($plugins.Get "plugins" | default dict) "order") }}
   {{ $normalizedPlugin := $plugin }}
 
   {{ with $plugin.css }}
