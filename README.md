@@ -10,7 +10,7 @@ A Hugo theme for [Reveal.js](https://revealjs.com/) that makes authoring and cus
 
 ![screenshot of reveal-hugo](https://github.com/dzello/reveal-hugo/blob/master/images/screenshot.png?raw=true)
 
-⚠️ The latest version of this theme requires hugo version >= v0.93.0. If you need compatibility with an earlier version, try a previous release.
+⚠️ The latest version of this theme requires hugo version >= v0.156.0. If you need compatibility with an earlier version, try a previous release.
 
 ## Example
 
@@ -500,6 +500,8 @@ Reveal.js 6 moved some of its files. If your site refers to any of them, for exa
 For example, `source = "reveal-js/plugin/search/search.js"` becomes `source = "reveal-js/dist/plugin/search.js"`. The old paths are not redirected: Hugo builds the site without errors, but the browser gets a 404.
 
 If you set `reveal_hugo.reveal_cdn`, it must point to the same version as the `static/reveal-js` submodule.
+
+Hugo 0.170 removed LibSass: compiling a custom SCSS theme with it requires [Dart Sass](https://gohugo.io/functions/css/sass/#installation-overview) to be installed and available in the `PATH`.
 
 If you compile a custom SCSS theme with Dart Sass 2 or later, replace `lighten( $color, 15% )` with `scale-color( $color, $lightness: 15% )` (use a negative value instead of `darken`): Dart Sass 2 no longer evaluates `lighten` and `darken`, and writes them unchanged to the CSS, where they are invalid.
 

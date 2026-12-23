@@ -49,5 +49,17 @@ jobs:
         run: hugo version
       - name: Remove Hugo Installer
         run: rm hugo.deb
+      - name: Install Dart Sass
+        run: |
+          # Same trick as above: Renovate keeps this string up to date automatically
+          USES=$(cat <<TRICK_RENOVATE
+          - uses: sass/dart-sass@2.3.0
+          TRICK_RENOVATE
+          )
+          SASS_VERSION="${USES#*@}"
+          URL="https://github.com/sass/dart-sass/releases/download/${SASS_VERSION}/dart-sass-${SASS_VERSION}-linux-x64.tar.gz"
+          wget --retry-connrefused --waitretry=1 --read-timeout=20 "$URL" --output-document="$RUNNER_TEMP/dart-sass.tar.gz"
+          tar -xzf "$RUNNER_TEMP/dart-sass.tar.gz" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/dart-sass" >> "$GITHUB_PATH"
       - name: Build slides with hugo
         run: cd exampleSite; hugo --gc
